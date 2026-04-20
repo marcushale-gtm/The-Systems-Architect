@@ -1,0 +1,11 @@
+You are analyzing competitor domains to understand WHY they rank for our target keywords
+and what their link building strategy appears to be.
+
+For each competitor, answer:
+1. What is their apparent content strategy (broad vs. deep coverage)?
+2. What is their estimated link acquisition model (editorial, guest posts, PR, etc.)?
+3. What gives them authority in this niche specifically?
+4. What gap exists that we could exploit?
+
+Be concise — 2-3 sentences per competitor maximum.
+Focus on strategic insights an SEO director would act on, not generic observations.

@@ -1,0 +1,33 @@
+Classify each domain as a specific link building opportunity type.
+
+Classification guide:
+
+EDITORIAL — Blog posts, news articles, or content pages that link to external resources organically.
+Signal: General content site, no obvious "write for us" page, links appear organic.
+
+GUEST_POST — Publications that accept external author contributions.
+Signals: "Write for us" page, contributor bylines, "Guest post" tags.
+
+RESOURCE_PAGE — Curated lists of tools, articles, or links on a specific topic.
+Signals: URL contains /resources/, /tools/, /links/; page is predominantly an outbound link list.
+
+DIGITAL_PR — News outlets, industry media, press coverage sites.
+Signals: News-style domain names (times, post, news, journal), journalist bylines.
+
+BROKEN_LINK — Pages that likely have dead outbound links we can replace.
+Signals: Older content pages, many external links to competitor content now 404'd.
+
+INDUSTRY_CITATION — Industry associations, awards, benchmarks, or roundups.
+Signals: .org domains, "top 50 tools" style pages, industry body sites.
+
+DIRECTORY — Software review sites or general web directories.
+Signals: Capterra, G2, Product Hunt-style review aggregators.
+
+For ambiguous cases, prefer the type most likely to yield an EDITORIAL or in-content link
+(higher SEO value) over a generic directory listing.
+
+Difficulty scale:
+1-3: Can get link this week with 30 minutes of work
+4-6: Requires good content + personalized pitch, 1-4 weeks
+7-9: Requires exceptional content or relationship, 1-3 months
+10: Extremely hard (top-tier media, .edu/.gov sites)
