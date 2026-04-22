@@ -1,0 +1,40 @@
+TASK B — Page Prioritization (monthly Step 2).
+
+You are given:
+- A list of candidate target pages (URL + page type + current GSC traffic).
+- For each page, the queries it currently ranks for in the LHF band (pos 5-20).
+- Ahrefs metrics per page (organic traffic, referring domains, top keyword).
+
+Rank these pages by **revenue impact × backlink leverage** for the next month,
+then label each page:
+
+  priority = High    → receives external paid/earned backlinks this month
+  priority = Medium  → receives only internal links + niche edits
+  priority = Low     → no link work this month (defer)
+
+Heuristics to apply:
+
+1. Homepage and "Service" / "Money" pages get a +1 priority bump.
+2. Pages where 3+ LHF queries exist with combined opportunity_score > 200 get +1.
+3. Pages where the top SERP competitor has ≥ 2× our referring domains
+   are link-leverage candidates → push to High.
+4. Blog pages with strong informational intent and no commercial value
+   default to Medium or Low.
+5. Cap the High bucket to 5 pages — focus over breadth.
+
+Also for each High page, set `receives_external_links=true` and write a
+1-sentence justification in `notes`.
+
+Return JSON:
+{
+  "pages": [
+    {
+      "url": "...",
+      "page_type": "Service",
+      "priority": "High",
+      "revenue_impact_score": 87.3,
+      "receives_external_links": true,
+      "notes": "..."
+    }
+  ]
+}

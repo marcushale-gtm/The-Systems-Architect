@@ -146,3 +146,155 @@ class AcquisitionPlan(BaseModel):
     kpi_tracking: dict[str, Any] = Field(default_factory=dict)
     quick_wins: list[str] = Field(default_factory=list)
     long_term_plays: list[str] = Field(default_factory=list)
+
+
+# ─── Monthly System (Claude + Sheets + Notion + $500) ─────────────── #
+
+
+class PageType(str, Enum):
+    HOMEPAGE = "Homepage"
+    SERVICE = "Service"
+    BLOG = "Blog"
+    MONEY = "Money"
+
+
+class GSCAction(str, Enum):
+    EARN_LINKS = "earn_links"
+    INTERNAL_LINKS = "internal_links"
+    BUILD_CONTENT = "build_content"
+    REFRESH = "refresh"
+
+
+class GSCOpportunity(BaseModel):
+    """A single row in the GSC_OPPORTUNITIES sheet tab."""
+
+    page: str
+    query: str
+    impressions: int
+    position: float
+    ctr: float
+    clicks: int = 0
+    opportunity_score: float = 0.0
+    action: GSCAction = GSCAction.EARN_LINKS
+    search_volume: Optional[int] = None
+    keyword_difficulty: Optional[int] = None
+    trend_pct: Optional[float] = None
+    is_priority: bool = False
+
+
+class TargetPage(BaseModel):
+    """A row in TARGET_PAGES tab."""
+
+    url: str
+    page_type: PageType = PageType.SERVICE
+    priority: Priority = Priority.MEDIUM
+    current_traffic: int = 0
+    notes: Optional[str] = None
+    revenue_impact_score: float = 0.0
+    receives_external_links: bool = True
+    associated_queries: list[str] = Field(default_factory=list)
+
+
+class BacklinkAngle(BaseModel):
+    """One of 3 angles per high-priority page (Claude Task C)."""
+
+    page: str
+    angle_type: str  # "guest_post" | "data_study" | "outreach_hook"
+    title_or_pitch: str
+    why_it_works: str
+    estimated_difficulty: str = "medium"
+
+
+class BudgetCategory(str, Enum):
+    GUEST_POST = "Guest Posts"
+    NICHE_EDIT = "Niche Edits"
+    DIGITAL_PR = "Digital PR"
+    TESTING = "Testing"
+
+
+class BudgetLine(BaseModel):
+    """A row in BUDGET_TRACKER tab."""
+
+    category: BudgetCategory
+    budget: float
+    spent: float = 0.0
+
+    @property
+    def remaining(self) -> float:
+        return round(self.budget - self.spent, 2)
+
+    @property
+    def utilization(self) -> float:
+        return round(self.spent / self.budget, 4) if self.budget else 0.0
+
+
+class PipelineStatus(str, Enum):
+    PROSPECTING = "Prospecting"
+    CONTACTED = "Contacted"
+    NEGOTIATION = "Negotiation"
+    PAID = "Paid"
+    LIVE = "Live"
+
+
+class PipelineRow(BaseModel):
+    """A row in BACKLINK_PIPELINE tab."""
+
+    date: str
+    site: str
+    link_type: BudgetCategory
+    domain_rating: int = 0
+    cost: float = 0.0
+    target_page: str = ""
+    status: PipelineStatus = PipelineStatus.PROSPECTING
+    live_link: Optional[str] = None
+    notion_page_id: Optional[str] = None
+
+
+class NotionOutreachStatus(str, Enum):
+    TO_CONTACT = "To Contact"
+    CONTACTED = "Contacted"
+    REPLIED = "Replied"
+    NEGOTIATING = "Negotiating"
+    PAID = "Paid"
+    PUBLISHED = "Published"
+
+
+class OutreachCRMRow(BaseModel):
+    """A row in the Notion OUTREACH CRM database."""
+
+    prospect: str
+    site: str
+    email: Optional[str] = None
+    status: NotionOutreachStatus = NotionOutreachStatus.TO_CONTACT
+    offer: str = ""
+    follow_up_date: Optional[str] = None
+    outcome: Optional[str] = None
+    target_page: Optional[str] = None
+    link_type: BudgetCategory = BudgetCategory.GUEST_POST
+    expected_cost: float = 0.0
+
+
+class MonthlyMetricRow(BaseModel):
+    """A row in MONTHLY_REPORT tab."""
+
+    metric: str
+    this_month: float
+    last_month: float
+
+    @property
+    def change_pct(self) -> float:
+        if not self.last_month:
+            return 0.0
+        return round((self.this_month - self.last_month) / self.last_month * 100, 2)
+
+
+class MonthlyReport(BaseModel):
+    month: str  # YYYY-MM
+    target_domain: str
+    metrics: list[MonthlyMetricRow] = Field(default_factory=list)
+    narrative: str = ""
+    winners: list[str] = Field(default_factory=list)
+    losers: list[str] = Field(default_factory=list)
+    next_month_focus: list[str] = Field(default_factory=list)
+    budget_lines: list[BudgetLine] = Field(default_factory=list)
+    links_acquired: int = 0

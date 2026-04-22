@@ -4,6 +4,18 @@
 
 ---
 
+## Two systems in one repo
+
+| System | Entry point | When to use |
+|---|---|---|
+| **Competitor Backlink Pipeline** (original 7 modules) | `python main.py …` | One-shot competitor + link gap analysis |
+| **Lean Monthly Backlink System** (Claude + Sheets + Notion + $500) | `python monthly.py week1\|week2\|week4` | Repeatable monthly decision + execution loop |
+
+The monthly system is fully designed in **[`MONTHLY_BACKLINK_PLAYBOOK.md`](./MONTHLY_BACKLINK_PLAYBOOK.md)**.
+It runs unattended via `.github/workflows/monthly-backlink.yml` (cron: 1st / 8th / 28th of every month).
+
+---
+
 ## What This System Does
 
 The Backlink Intelligence System runs a 7-module pipeline that turns competitor backlink data into an executable link acquisition plan — automatically.
