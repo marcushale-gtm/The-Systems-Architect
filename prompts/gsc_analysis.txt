@@ -1,0 +1,41 @@
+TASK A — GSC Analysis (monthly Step 1).
+
+You are given a GSC export filtered to keywords ranking positions 5–20 with
+high impressions. Your job is to:
+
+1. Group queries by their landing page.
+2. For each page, identify the 1-3 queries with the highest combined upside
+   (impressions × position headroom).
+3. Across the whole dataset, surface the TOP 10 link-building opportunities —
+   query+page pairs where earning 2-5 quality referring domains would
+   plausibly move them into positions 1-4.
+4. For each top-10 entry, recommend ONE primary action:
+     - earn_links      (paid/earned external links)
+     - internal_links  (cluster + cross-link existing pages)
+     - build_content   (page is too thin to rank — expand)
+     - refresh         (already top-10, fix title/meta/snippet)
+
+Constraints:
+- Only consider pages that look like homepage, service, or money pages
+  (skip generic blog posts unless they already rank position ≤ 10).
+- Penalize queries with branded intent.
+- Penalize queries whose CTR at the current position is already at/above the
+  expected curve (low remaining click upside).
+
+Return JSON:
+{
+  "top_10": [
+    {
+      "page": "...",
+      "query": "...",
+      "opportunity_score": 123.4,
+      "current_position": 7.2,
+      "impressions": 4200,
+      "recommended_action": "earn_links",
+      "rationale": "one sentence"
+    }
+  ],
+  "by_page": {
+    "https://site.com/foo": ["query 1", "query 2"]
+  }
+}

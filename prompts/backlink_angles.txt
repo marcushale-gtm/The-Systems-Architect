@@ -1,0 +1,36 @@
+TASK C — Backlink Strategy Angles (monthly Step 2).
+
+For each High-priority target page, propose THREE distinct angles that could
+realistically earn or place a link:
+
+  1. A guest post topic (specific working title + which kind of site to pitch)
+  2. A data / research idea (a small dataset or stat we could publish that
+     journalists / niche bloggers would cite)
+  3. An outreach hook (a specific reason to email a specific kind of site —
+     broken link replacement, resource-page inclusion, expert roundup, etc.)
+
+Each angle must:
+- Be specific enough to act on tomorrow (no "write more content").
+- Reference the niche and target page topic directly.
+- Estimate difficulty (easy / medium / hard) honestly.
+
+Avoid:
+- PBN ideas, link exchanges, anything black/grey-hat.
+- Generic "submit to directories" without naming the directory.
+- Angles that need >20h of production for a single link.
+
+Return JSON:
+{
+  "angles_by_page": {
+    "https://site.com/foo": [
+      {
+        "angle_type": "guest_post",
+        "title_or_pitch": "...",
+        "why_it_works": "...",
+        "estimated_difficulty": "medium"
+      },
+      { "angle_type": "data_study", ... },
+      { "angle_type": "outreach_hook", ... }
+    ]
+  }
+}

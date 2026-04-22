@@ -1,0 +1,76 @@
+name: Monthly Backlink System
+
+on:
+  schedule:
+    # Week 1 — 1st of every month at 06:00 UTC: GSC pull + Task A
+    - cron: "0 6 1 * *"
+    # Week 2 — 8th at 06:00 UTC: page priority + angles + Notion seed
+    - cron: "0 6 8 * *"
+    # Week 4 — 28th at 06:00 UTC: monthly report
+    - cron: "0 6 28 * *"
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "Which step to run"
+        required: true
+        default: "week1"
+        type: choice
+        options: [week1, week2, week4, all_weeks, init]
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AHREFS_API_KEY:           ${{ secrets.AHREFS_API_KEY }}
+      ANTHROPIC_API_KEY:        ${{ secrets.ANTHROPIC_API_KEY }}
+      GSC_SITE_URL:             ${{ secrets.GSC_SITE_URL }}
+      GSC_SERVICE_ACCOUNT_JSON: ${{ github.workspace }}/sa.json
+      MASTER_SHEET_ID:          ${{ secrets.MASTER_SHEET_ID }}
+      NOTION_TOKEN:             ${{ secrets.NOTION_TOKEN }}
+      NOTION_DATABASE_ID:       ${{ secrets.NOTION_DATABASE_ID }}
+      SLACK_WEBHOOK_URL:        ${{ secrets.SLACK_WEBHOOK_URL }}
+      TARGET_DOMAIN:            ${{ secrets.TARGET_DOMAIN }}
+      TARGET_NICHE:             ${{ secrets.TARGET_NICHE }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Write GSC service-account JSON to disk
+        run: echo '${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}' > sa.json
+
+      - name: Pick step from cron schedule
+        id: step
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "name=${{ inputs.step }}" >> $GITHUB_OUTPUT
+          else
+            day=$(date -u +%-d)
+            case "$day" in
+              1)  echo "name=week1" >> $GITHUB_OUTPUT ;;
+              8)  echo "name=week2" >> $GITHUB_OUTPUT ;;
+              28) echo "name=week4" >> $GITHUB_OUTPUT ;;
+              *)  echo "name=week1" >> $GITHUB_OUTPUT ;;
+            esac
+          fi
+
+      - name: Run monthly step
+        run: python monthly.py ${{ steps.step.outputs.name }} --domain "$TARGET_DOMAIN" --niche "$TARGET_NICHE"
+
+      - name: Upload artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-${{ steps.step.outputs.name }}-${{ github.run_id }}
+          path: outputs/
+          retention-days: 90

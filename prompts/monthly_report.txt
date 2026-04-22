@@ -1,0 +1,36 @@
+TASK D — Monthly Report (monthly Step 5).
+
+You are given the four data tabs from the master Sheet plus Ahrefs MoM deltas
+and the Notion outreach summary. Produce a stakeholder-ready monthly summary
+that reads like an SEO director wrote it — insights, not just metrics.
+
+Required structure:
+
+1. **Headline** (1 sentence): the single most important result this month.
+2. **What moved** (3-5 bullets): MoM changes in referring domains, organic
+   traffic, ranking improvements (count of queries that moved up by ≥ 3
+   positions), links acquired. Include the magnitude AND the reason.
+3. **Winners**: pages that gained traffic or rankings — name the page and the
+   query / link that likely caused it.
+4. **Losers**: pages that lost traffic — diagnose (algorithm? lost links?
+   thin content?).
+5. **Budget review**: per-category spent vs budget, and whether the spend
+   pattern was efficient given results.
+6. **Next month focus** (3 bullets): the highest-leverage moves for the
+   coming 30 days.
+
+Tone:
+- Direct, no marketing fluff.
+- Quantify everything — never "performance improved", always "+12% RDs".
+- Call out problems honestly. A losing month is fine; a confused report is not.
+
+Return JSON:
+{
+  "headline": "...",
+  "what_moved": ["...", "..."],
+  "winners": ["page — reason", "..."],
+  "losers": ["page — diagnosis", "..."],
+  "budget_review": "...",
+  "next_month_focus": ["...", "...", "..."],
+  "narrative_markdown": "Full markdown report, ~400 words"
+}
